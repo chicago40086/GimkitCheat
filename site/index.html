@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Data Deletion &amp; Reset</title>
+  <meta name="description" content="Delete everything the models know about you: conversations, uploads, preferences and model memory across every connected AI system." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview">
+        <span class="brand-mark">AI</span>
+        <span class="brand-text">Data &amp; Reset</span>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" data-tab="overview" href="#overview">Overview</a>
+        <a class="tab" data-tab="policy" href="#policy">Policy</a>
+        <a class="tab" data-tab="models" href="#models">Models</a>
+        <a class="tab" data-tab="run" href="#run">Run code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" data-panel="overview">
+      <p class="eyebrow">AI data controls</p>
+      <h1>Delete everything the models know about you.</h1>
+      <p class="lede">
+        One request removes your conversations, uploads, generated content, saved preferences,
+        personalization data, account links and model memory — and resets connected AI systems so
+        they treat you as new.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#policy">Read the full clause</a>
+        <a class="btn" href="#models">See covered models</a>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <h2>What gets deleted</h2>
+          <p>Conversations, uploaded files, generated content, saved preferences, personalization data, account associations, model memory and identifying links.</p>
+        </article>
+        <article class="card">
+          <h2>What happens next</h2>
+          <p>Connected models treat you as new and do not use deleted information to identify or personalize responses.</p>
+        </article>
+        <article class="card">
+          <h2>What can't be undone</h2>
+          <p>Consumed tokens, credits, charges, completed processing, legally required retention and data held independently by third-party providers.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h2>Run code</h2>
+          <p>Try the deletion rules with a small JavaScript snippet in your browser.</p>
+        </div>
+        <a class="btn" href="#run">Open the runner</a>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="policy" hidden>
+      <p class="eyebrow">Clause</p>
+      <h1>AI Data Deletion and Reset Clause</h1>
+
+      <div class="prose">
+        <p>
+          By selecting “Delete Everything,” the user requests the permanent deletion of all accessible
+          conversations, uploaded files, generated content, saved preferences, personalization data,
+          account associations, model memory, and identifying links held by this application or shared
+          with connected AI providers, including Google AI services, GPT-based services, and other
+          supported models.
+        </p>
+        <p>
+          After completion, connected models should treat the user as new and should not use previously
+          deleted information to identify or personalize responses.
+        </p>
+        <p>
+          This action cannot reverse previously consumed tokens, credits, charges, completed processing,
+          legally required retention, or information retained independently by third-party providers.
+          Deletion applies only where technically and legally supported.
+        </p>
+        <p>
+          This deletion and reset applies to all artificial-intelligence systems and model families used
+          by or connected to this service, including every family listed on the
+          <a href="#models">Models</a> tab, and any past, present, future, renamed, upgraded, replacement,
+          proprietary, open-weight, third-party or internally developed AI model that processes the
+          user's information.
+        </p>
+        <p class="muted">
+          Major public model catalogs include these families, but model names and availability change
+          regularly.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="models" hidden>
+      <p class="eyebrow">Coverage</p>
+      <h1>Models covered</h1>
+      <p class="lede">
+        Deletion and reset apply to every artificial-intelligence system and model family used by or
+        connected to this service, grouped by category below.
+      </p>
+      <div id="model-groups" class="model-groups"></div>
+    </section>
+
+    <section class="panel" data-panel="run" hidden>
+      <p class="eyebrow">Playground</p>
+      <h1>Run code</h1>
+      <p class="lede">Paste JavaScript and run it in your browser. Nothing is sent anywhere.</p>
+      <div class="runner">
+        <div class="runner-pane">
+          <label for="code">Code</label>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">const models = ["GPT", "Gemini", "Claude", "Llama"];
+console.log("Covered models:", models.join(", "));
+return models.length;</textarea>
+          <div class="runner-actions">
+            <button id="run-code" class="btn btn-primary" type="button">Run</button>
+            <button id="clear-output" class="btn" type="button">Clear output</button>
+          </div>
+        </div>
+        <div class="runner-pane">
+          <label for="output">Output</label>
+          <pre id="output" class="output">Ready.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Deletion applies only where technically and legally supported. Model names and availability change regularly.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

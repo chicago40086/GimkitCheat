@@ -4,7 +4,6 @@ import socketManager from './network/socketManager';
 import { IColyseusMessage } from './types';
 
 export const showHud = writable(true);
-export const showAiDataPolicy = writable(false);
 export const storesLoaded = writable(false);
 
 getUnsafeWindow().storesLoaded = storesLoaded;
