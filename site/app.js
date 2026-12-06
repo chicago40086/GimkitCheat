@@ -65,9 +65,11 @@ const panels = [...document.querySelectorAll(".panel")];
 const tabNames = tabs.map((tab) => tab.dataset.tab);
 
 function showTab(name) {
-  const target = tabNames.includes(name) ? name : "overview";
+  const signedIn = isSignedIn();
+  const target = !signedIn ? "account" : tabNames.includes(name) ? name : "overview";
   for (const panel of panels) panel.hidden = panel.dataset.panel !== target;
   for (const tab of tabs) {
+    tab.hidden = !signedIn && tab.dataset.tab !== "account";
     const active = tab.dataset.tab === target;
     tab.classList.toggle("is-active", active);
     if (active) tab.setAttribute("aria-current", "page");
@@ -81,7 +83,6 @@ function currentTab() {
 }
 
 window.addEventListener("hashchange", () => showTab(currentTab()));
-showTab(currentTab());
 
 /* ---------- models ---------- */
 
@@ -285,6 +286,11 @@ function setMessage(el, text, kind) {
   el.classList.toggle("is-ok", kind === "ok");
 }
 
+function isSignedIn() {
+  const session = loadSession();
+  return Boolean(session && session.name && session.token);
+}
+
 function renderSession() {
   const session = loadSession();
   const signedIn = Boolean(session && session.name && session.token);
@@ -393,6 +399,7 @@ function syncAccountViews(session, signedIn) {
   accountTab.textContent = signedIn ? session.name : "Sign up";
   chatLock.hidden = signedIn;
   chatApp.hidden = !signedIn;
+  showTab(currentTab());
   if (!signedIn) return;
 
   chatUser.textContent = session.name;
@@ -449,3 +456,4 @@ chatForm.addEventListener("submit", (event) => {
 });
 
 renderSession();
+showTab(currentTab());
