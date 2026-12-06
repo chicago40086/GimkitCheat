@@ -3,52 +3,52 @@ const modelGroups = [
     name: "Frontier model labs",
     description: "General-purpose chat, reasoning, coding and multimodal model families.",
     providers: [
-      { name: "OpenAI", url: "https://openai.com", models: ["GPT", "o-series", "Codex", "DALL·E", "Sora", "Whisper"] },
-      { name: "Google", url: "https://ai.google.dev/", models: ["Gemini", "Gemma", "Imagen"] },
-      { name: "Anthropic", url: "https://www.anthropic.com/claude", models: ["Claude"] },
-      { name: "Microsoft", url: "https://azure.microsoft.com/en-us/products/ai-foundry", models: ["MAI", "Phi", "Copilot-supported models"] },
-      { name: "Meta", url: "https://www.llama.com", models: ["Llama", "Meta AI"] },
-      { name: "xAI", url: "https://x.ai", models: ["Grok"] },
-      { name: "Mistral AI", url: "https://mistral.ai/models", models: ["Mistral", "Mixtral", "Magistral", "Codestral", "Ministral"] },
-      { name: "DeepSeek", url: "https://www.deepseek.com", models: ["DeepSeek"] }
+      { name: "OpenAI", strength: 1, url: "https://openai.com", models: ["GPT", "o-series", "Codex", "DALL·E", "Sora", "Whisper"] },
+      { name: "Google", strength: 1, url: "https://ai.google.dev/", models: ["Gemini", "Gemma", "Imagen"] },
+      { name: "Anthropic", strength: 1, url: "https://www.anthropic.com/claude", models: ["Claude"] },
+      { name: "Microsoft", strength: 3, url: "https://azure.microsoft.com/en-us/products/ai-foundry", models: ["MAI", "Phi", "Copilot-supported models"] },
+      { name: "Meta", strength: 2, url: "https://www.llama.com", models: ["Llama", "Meta AI"] },
+      { name: "xAI", strength: 2, url: "https://x.ai", models: ["Grok"] },
+      { name: "Mistral AI", strength: 3, url: "https://mistral.ai/models", models: ["Mistral", "Mixtral", "Magistral", "Codestral", "Ministral"] },
+      { name: "DeepSeek", strength: 2, url: "https://www.deepseek.com", models: ["DeepSeek"] }
     ]
   },
   {
     name: "Cloud and platform providers",
     description: "Model families served through hosted APIs and cloud platforms.",
     providers: [
-      { name: "Alibaba Cloud", url: "https://qwen.ai", models: ["Qwen"] },
-      { name: "Amazon Web Services", url: "https://aws.amazon.com/bedrock/", models: ["Nova", "Titan"] },
-      { name: "NVIDIA", url: "https://www.nvidia.com/en-us/ai/", models: ["Nemotron"] },
-      { name: "Cohere", url: "https://cohere.com", models: ["Command", "Aya"] },
-      { name: "Perplexity", url: "https://www.perplexity.ai", models: ["Sonar"] },
-      { name: "Replit", url: "https://replit.com", models: ["Replit AI"] },
-      { name: "AI21 Labs", url: "https://www.ai21.com", models: ["Jamba"] }
+      { name: "Alibaba Cloud", strength: 2, url: "https://qwen.ai", models: ["Qwen"] },
+      { name: "Amazon Web Services", strength: 3, url: "https://aws.amazon.com/bedrock/", models: ["Nova", "Titan"] },
+      { name: "NVIDIA", strength: 3, url: "https://www.nvidia.com/en-us/ai/", models: ["Nemotron"] },
+      { name: "Cohere", strength: 3, url: "https://cohere.com", models: ["Command", "Aya"] },
+      { name: "Perplexity", strength: 3, url: "https://www.perplexity.ai", models: ["Sonar"] },
+      { name: "Replit", strength: 4, url: "https://replit.com", models: ["Replit AI"] },
+      { name: "AI21 Labs", strength: 4, url: "https://www.ai21.com", models: ["Jamba"] }
     ]
   },
   {
     name: "Image, video and audio generation",
     description: "Model families that produce images, video, music and speech.",
     providers: [
-      { name: "Stability AI", url: "https://stability.ai", models: ["Stable Diffusion", "Stable Audio"] },
-      { name: "Black Forest Labs", url: "https://bfl.ai", models: ["FLUX"] },
-      { name: "Adobe", url: "https://www.adobe.com/products/firefly.html", models: ["Firefly"] },
-      { name: "Runway", url: "https://runwayml.com", models: ["Runway"] },
-      { name: "Midjourney", url: "https://www.midjourney.com", models: ["Midjourney"] },
-      { name: "ElevenLabs", url: "https://elevenlabs.io", models: ["ElevenLabs"] }
+      { name: "Stability AI", strength: 3, url: "https://stability.ai", models: ["Stable Diffusion", "Stable Audio"] },
+      { name: "Black Forest Labs", strength: 3, url: "https://bfl.ai", models: ["FLUX"] },
+      { name: "Adobe", strength: 3, url: "https://www.adobe.com/products/firefly.html", models: ["Firefly"] },
+      { name: "Runway", strength: 2, url: "https://runwayml.com", models: ["Runway"] },
+      { name: "Midjourney", strength: 2, url: "https://www.midjourney.com", models: ["Midjourney"] },
+      { name: "ElevenLabs", strength: 3, url: "https://elevenlabs.io", models: ["ElevenLabs"] }
     ]
   },
   {
     name: "Regional and conversational AI",
     description: "Assistants and model families from regional and consumer platforms.",
     providers: [
-      { name: "Character.AI", url: "https://character.ai", models: ["Character.AI"] },
-      { name: "Baidu", url: "https://ernie.baidu.com", models: ["ERNIE"] },
-      { name: "Tencent", url: "https://hunyuan.tencent.com", models: ["Hunyuan"] },
-      { name: "Huawei", url: "https://www.huaweicloud.com/intl/en-us/product/pangu.html", models: ["Pangu"] },
-      { name: "Moonshot AI", url: "https://www.kimi.com", models: ["Kimi"] },
-      { name: "Base44", url: "https://www.Base44.cn", models: ["Base 1"] },
-      { name: "MiniMax", url: "https://www.minimax.io", models: ["MiniMax"] }
+      { name: "Character.AI", strength: 4, url: "https://character.ai", models: ["Character.AI"] },
+      { name: "Baidu", strength: 3, url: "https://ernie.baidu.com", models: ["ERNIE"] },
+      { name: "Tencent", strength: 3, url: "https://hunyuan.tencent.com", models: ["Hunyuan"] },
+      { name: "Huawei", strength: 4, url: "https://www.huaweicloud.com/intl/en-us/product/pangu.html", models: ["Pangu"] },
+      { name: "Moonshot AI", strength: 3, url: "https://www.kimi.com", models: ["Kimi"] },
+      { name: "Base44", strength: 3, url: "https://www.Base44.cn", models: ["Base 1"] },
+      { name: "MiniMax", strength: 4, url: "https://www.minimax.io", models: ["MiniMax"] }
     ]
   },
   {
@@ -104,7 +104,11 @@ for (const group of modelGroups) {
     const list = document.createElement("ul");
     list.className = "provider-list";
 
-    for (const provider of group.providers) {
+    const providers = [...group.providers].sort(
+      (a, b) => a.strength - b.strength || a.name.localeCompare(b.name)
+    );
+
+    for (const provider of providers) {
       const item = document.createElement("li");
       item.className = "provider";
 
@@ -114,11 +118,15 @@ for (const group of modelGroups) {
       link.rel = "noopener noreferrer";
       link.textContent = provider.name;
 
+      const badge = document.createElement("span");
+      badge.className = "strength strength-" + provider.strength;
+      badge.textContent = "Strong " + provider.strength;
+
       const models = document.createElement("span");
       models.className = "models";
       models.textContent = provider.models.join(" · ");
 
-      item.append(link, models);
+      item.append(link, badge, models);
       list.append(item);
     }
 
@@ -256,6 +264,7 @@ function renderSession() {
     sessionName.textContent = session.name;
     sessionToken.textContent = session.token;
   }
+  syncAccountViews(session, signedIn);
 }
 
 signupForm.addEventListener("submit", async (event) => {
@@ -320,6 +329,87 @@ document.querySelector("#sign-out").addEventListener("click", () => {
   saveSession(null);
   setMessage(sessionMessage, "", null);
   renderSession();
+});
+
+/* ---------- chat ---------- */
+
+const chatLock = document.querySelector("#chat-lock");
+const chatApp = document.querySelector("#chat-app");
+const chatLog = document.querySelector("#chat-log");
+const chatForm = document.querySelector("#chat-form");
+const chatInput = document.querySelector("#chat-input");
+const chatModel = document.querySelector("#chat-model");
+const chatUser = document.querySelector("#chat-user");
+const accountTab = document.querySelector("#account-tab");
+
+const rankedProviders = modelGroups
+  .flatMap((group) => group.providers)
+  .sort((a, b) => a.strength - b.strength || a.name.localeCompare(b.name));
+
+for (const provider of rankedProviders) {
+  const option = document.createElement("option");
+  option.value = provider.name;
+  option.textContent = "Strong " + provider.strength + " · " + provider.models[0] + " (" + provider.name + ")";
+  chatModel.append(option);
+}
+
+function syncAccountViews(session, signedIn) {
+  accountTab.textContent = signedIn ? session.name : "Sign up";
+  chatLock.hidden = signedIn;
+  chatApp.hidden = !signedIn;
+  if (!signedIn) return;
+
+  chatUser.textContent = session.name;
+  if (chatLog.childElementCount === 0) {
+    addBubble(
+      "Signed in as " + session.name + ". Ask what “Delete Everything” removes, which models are covered, or how tokens work.",
+      "ai",
+      "Assistant"
+    );
+  }
+}
+
+function addBubble(text, kind, label) {
+  const bubble = document.createElement("div");
+  bubble.className = "bubble " + kind;
+
+  if (label) {
+    const meta = document.createElement("span");
+    meta.className = "bubble-meta";
+    meta.textContent = label;
+    bubble.append(meta);
+  }
+
+  bubble.append(document.createTextNode(text));
+  chatLog.append(bubble);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return bubble;
+}
+
+function replyFor(question) {
+  const q = question.toLowerCase();
+
+  if (/(delete|erase|remove|reset|forget)/.test(q)) {
+    return "Delete Everything removes your conversations, uploads, generated content, preferences, personalization data, account links and model memory, then resets connected models so they treat you as new. It cannot undo spent tokens, credits, charges or data a provider keeps on its own.";
+  }
+  if (/(model|rank|strong|powerful|best)/.test(q)) {
+    return "The Models tab ranks providers by power: Strong 1 is the most capable tier and higher numbers are lighter models. GPT, Gemini and Claude sit in Strong 1.";
+  }
+  if (/(account|login|log in|sign ?up|token|password)/.test(q)) {
+    return "An account needs a username (up to 200 characters) and a password (up to 50). Signing up or logging in issues a fresh access token, which you can copy from the Account tab.";
+  }
+  return "I answer from this site only. Ask what “Delete Everything” removes, which models are covered, or how accounts and tokens work.";
+}
+
+chatForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const question = chatInput.value.trim();
+  if (!question) return;
+
+  const session = loadSession();
+  addBubble(question, "user", session ? session.name : "You");
+  chatInput.value = "";
+  addBubble(replyFor(question), "ai", chatModel.value || "Assistant");
 });
 
 renderSession();

@@ -18,8 +18,9 @@
         <a class="tab" data-tab="overview" href="#overview">Overview</a>
         <a class="tab" data-tab="policy" href="#policy">Policy</a>
         <a class="tab" data-tab="models" href="#models">Models</a>
+        <a class="tab" data-tab="chat" href="#chat">Chat</a>
         <a class="tab" data-tab="run" href="#run">Run code</a>
-        <a class="tab" data-tab="account" href="#account">Account</a>
+        <a class="tab tab-cta" data-tab="account" id="account-tab" href="#account">Sign up</a>
       </nav>
     </div>
   </header>
@@ -51,6 +52,14 @@
           <h2>What can't be undone</h2>
           <p>Consumed tokens, credits, charges, completed processing, legally required retention and data held independently by third-party providers.</p>
         </article>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h2>Talk to the AI</h2>
+          <p>An account is required to chat. Sign up in seconds and a fresh access token is issued right away.</p>
+        </div>
+        <a class="btn btn-primary" href="#account">Sign up</a>
       </div>
 
       <div class="callout">
@@ -104,6 +113,7 @@
         Deletion and reset apply to every artificial-intelligence system and model family used by or
         connected to this service, grouped by category below.
       </p>
+      <p class="muted rank-note">Ranked by power: Strong 1 is the most capable tier, higher numbers are lighter models.</p>
       <div id="model-groups" class="model-groups"></div>
     </section>
 
@@ -126,6 +136,39 @@ return models.length;</textarea>
           <label for="output">Output</label>
           <pre id="output" class="output">Ready.</pre>
         </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="chat" hidden>
+      <p class="eyebrow">Chat</p>
+      <h1>Talk to the AI</h1>
+      <p class="lede">
+        Ask about deletion, resets or the model list. Pick a model by its power rank.
+      </p>
+
+      <div class="card chat-lock" id="chat-lock" hidden>
+        <h2>An account is required</h2>
+        <p>Sign up or log in to talk to the AI. Usernames can be up to 200 characters, passwords up to 50.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#account">Sign up</a>
+          <a class="btn" href="#account">Log in</a>
+        </div>
+      </div>
+
+      <div class="chat" id="chat-app" hidden>
+        <div class="chat-bar">
+          <span class="chat-user">Signed in as <strong id="chat-user"></strong></span>
+          <label class="chat-model-label" for="chat-model">Model</label>
+          <select id="chat-model"></select>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-input" type="text" maxlength="500" placeholder="Ask about deletion or a model…" autocomplete="off" required />
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+        <p class="chat-note">
+          Replies are generated in your browser from this site's own content — no model provider is connected yet.
+        </p>
       </div>
     </section>
 
