@@ -405,6 +405,100 @@ main {
   max-width: 72ch;
 }
 
+/* account */
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.auth-grid[hidden] {
+  display: none;
+}
+
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-card h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.auth-card label {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.auth-card input:focus {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 1px;
+}
+
+.auth-card .btn {
+  margin-top: 8px;
+}
+
+.form-message {
+  min-height: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.form-message.is-error {
+  color: #b91c1c;
+}
+
+.form-message.is-ok {
+  color: #15803d;
+}
+
+.auth-session {
+  margin-top: 16px;
+}
+
+.auth-session h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.token-label {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.token {
+  display: block;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--surface-2);
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  word-break: break-all;
+}
+
 @media (max-width: 760px) {
   main {
     padding-top: 32px;

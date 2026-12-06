@@ -177,3 +177,149 @@ clearButton.addEventListener("click", () => {
   outputEl.textContent = "Ready.";
   outputEl.classList.remove("is-error");
 });
+
+/* ---------- accounts ---------- */
+
+const USERS_KEY = "ai-site-users";
+const SESSION_KEY = "ai-site-session";
+const NAME_LIMIT = 200;
+const PASSWORD_LIMIT = 50;
+
+const signupForm = document.querySelector("#signup-form");
+const loginForm = document.querySelector("#login-form");
+const authForms = document.querySelector("#auth-forms");
+const sessionCard = document.querySelector("#session-card");
+const sessionName = document.querySelector("#session-name");
+const sessionToken = document.querySelector("#session-token");
+const sessionMessage = document.querySelector("#session-message");
+const signupMessage = document.querySelector("#signup-message");
+const loginMessage = document.querySelector("#login-message");
+
+function loadUsers() {
+  try {
+    const users = JSON.parse(localStorage.getItem(USERS_KEY));
+    return Array.isArray(users) ? users : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveUsers(users) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+
+function loadSession() {
+  try {
+    return JSON.parse(localStorage.getItem(SESSION_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function saveSession(session) {
+  if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  else localStorage.removeItem(SESSION_KEY);
+}
+
+function randomHex(bytes) {
+  const data = new Uint8Array(bytes);
+  crypto.getRandomValues(data);
+  return [...data].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function hashPassword(password, salt) {
+  const data = new TextEncoder().encode(salt + ":" + password);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function validate(name, password) {
+  if (!name) return "Username is required.";
+  if (name.length > NAME_LIMIT) return "Username must be 200 characters or fewer.";
+  if (!password) return "Password is required.";
+  if (password.length > PASSWORD_LIMIT) return "Password must be 50 characters or fewer.";
+  return null;
+}
+
+function setMessage(el, text, kind) {
+  el.textContent = text;
+  el.classList.toggle("is-error", kind === "error");
+  el.classList.toggle("is-ok", kind === "ok");
+}
+
+function renderSession() {
+  const session = loadSession();
+  const signedIn = Boolean(session && session.name && session.token);
+  authForms.hidden = signedIn;
+  sessionCard.hidden = !signedIn;
+  if (signedIn) {
+    sessionName.textContent = session.name;
+    sessionToken.textContent = session.token;
+  }
+}
+
+signupForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const name = signupForm.elements.name.value.trim();
+  const password = signupForm.elements.password.value;
+  const problem = validate(name, password);
+  if (problem) return setMessage(signupMessage, problem, "error");
+
+  const users = loadUsers();
+  if (users.some((user) => user.name.toLowerCase() === name.toLowerCase())) {
+    return setMessage(signupMessage, "That username is already taken.", "error");
+  }
+
+  const salt = randomHex(16);
+  const hash = await hashPassword(password, salt);
+  const token = randomHex(24);
+  users.push({ name, salt, hash, token, createdAt: new Date().toISOString() });
+  saveUsers(users);
+  saveSession({ name, token });
+
+  signupForm.reset();
+  setMessage(signupMessage, "", null);
+  setMessage(sessionMessage, "Account created — a fresh access token was issued.", "ok");
+  renderSession();
+});
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const name = loginForm.elements.name.value.trim();
+  const password = loginForm.elements.password.value;
+  const problem = validate(name, password);
+  if (problem) return setMessage(loginMessage, problem, "error");
+
+  const users = loadUsers();
+  const user = users.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
+  if (!user) return setMessage(loginMessage, "No account with that username.", "error");
+
+  const hash = await hashPassword(password, user.salt);
+  if (hash !== user.hash) return setMessage(loginMessage, "That password is not correct.", "error");
+
+  user.token = randomHex(24);
+  saveUsers(users);
+  saveSession({ name: user.name, token: user.token });
+
+  loginForm.reset();
+  setMessage(loginMessage, "", null);
+  setMessage(sessionMessage, "Logged in — a fresh access token was issued.", "ok");
+  renderSession();
+});
+
+document.querySelector("#copy-token").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(sessionToken.textContent);
+    setMessage(sessionMessage, "Token copied.", "ok");
+  } catch {
+    setMessage(sessionMessage, "Copy failed — select the token and copy it manually.", "error");
+  }
+});
+
+document.querySelector("#sign-out").addEventListener("click", () => {
+  saveSession(null);
+  setMessage(sessionMessage, "", null);
+  renderSession();
+});
+
+renderSession();

@@ -19,6 +19,7 @@
         <a class="tab" data-tab="policy" href="#policy">Policy</a>
         <a class="tab" data-tab="models" href="#models">Models</a>
         <a class="tab" data-tab="run" href="#run">Run code</a>
+        <a class="tab" data-tab="account" href="#account">Account</a>
       </nav>
     </div>
   </header>
@@ -125,6 +126,48 @@ return models.length;</textarea>
           <label for="output">Output</label>
           <pre id="output" class="output">Ready.</pre>
         </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="account" hidden>
+      <p class="eyebrow">Account</p>
+      <h1>Log in or sign up</h1>
+      <p class="lede">
+        New accounts get a fresh access token. Usernames can be up to 200 characters, passwords up to 50.
+      </p>
+
+      <div class="auth-grid" id="auth-forms">
+        <form class="card auth-card" id="signup-form" novalidate>
+          <h2>Sign up</h2>
+          <label for="signup-name">Username</label>
+          <input id="signup-name" name="name" type="text" maxlength="200" autocomplete="username" placeholder="Your username" required />
+          <label for="signup-password">Password</label>
+          <input id="signup-password" name="password" type="password" maxlength="50" autocomplete="new-password" placeholder="Up to 50 characters" required />
+          <button class="btn btn-primary" type="submit">Create account</button>
+          <p class="form-message" id="signup-message" role="status"></p>
+        </form>
+
+        <form class="card auth-card" id="login-form" novalidate>
+          <h2>Log in</h2>
+          <label for="login-name">Username</label>
+          <input id="login-name" name="name" type="text" maxlength="200" autocomplete="username" placeholder="Your username" required />
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" maxlength="50" autocomplete="current-password" placeholder="Your password" required />
+          <button class="btn btn-primary" type="submit">Log in</button>
+          <p class="form-message" id="login-message" role="status"></p>
+        </form>
+      </div>
+
+      <div class="card auth-session" id="session-card" hidden>
+        <h2>Signed in</h2>
+        <p>You are signed in as <strong id="session-name"></strong>.</p>
+        <p class="token-label">Access token</p>
+        <code class="token" id="session-token"></code>
+        <div class="actions">
+          <button class="btn" id="copy-token" type="button">Copy token</button>
+          <button class="btn" id="sign-out" type="button">Sign out</button>
+        </div>
+        <p class="form-message" id="session-message" role="status"></p>
       </div>
     </section>
   </main>
