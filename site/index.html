@@ -177,6 +177,7 @@ return models.length;</textarea>
       <h1>Log in or sign up</h1>
       <p class="lede">
         New accounts get a fresh access token. Usernames can be up to 200 characters, passwords up to 50.
+        Passwords are stored only as salted PBKDF2 hashes, and you stay signed in until you log out.
       </p>
 
       <div class="auth-grid" id="auth-forms">

@@ -235,10 +235,40 @@ function randomHex(bytes) {
   return [...data].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function hashPassword(password, salt) {
-  const data = new TextEncoder().encode(salt + ":" + password);
-  const digest = await crypto.subtle.digest("SHA-256", data);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const KDF_ITERATIONS = 150000;
+
+function hexToBytes(hex) {
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  return bytes;
+}
+
+function toHex(buffer) {
+  return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function hashPassword(password, salt, iterations) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, [
+    "deriveBits"
+  ]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: hexToBytes(salt), iterations },
+    key,
+    256
+  );
+  return toHex(bits);
+}
+
+async function hashLegacy(password, salt) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + password));
+  return toHex(digest);
+}
+
+async function verifyPassword(password, user) {
+  if (user.iterations) {
+    return (await hashPassword(password, user.salt, user.iterations)) === user.hash;
+  }
+  return (await hashLegacy(password, user.salt)) === user.hash;
 }
 
 function validate(name, password) {
@@ -280,9 +310,9 @@ signupForm.addEventListener("submit", async (event) => {
   }
 
   const salt = randomHex(16);
-  const hash = await hashPassword(password, salt);
+  const hash = await hashPassword(password, salt, KDF_ITERATIONS);
   const token = randomHex(24);
-  users.push({ name, salt, hash, token, createdAt: new Date().toISOString() });
+  users.push({ name, salt, iterations: KDF_ITERATIONS, hash, token, createdAt: new Date().toISOString() });
   saveUsers(users);
   saveSession({ name, token });
 
@@ -303,8 +333,14 @@ loginForm.addEventListener("submit", async (event) => {
   const user = users.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
   if (!user) return setMessage(loginMessage, "No account with that username.", "error");
 
-  const hash = await hashPassword(password, user.salt);
-  if (hash !== user.hash) return setMessage(loginMessage, "That password is not correct.", "error");
+  if (!(await verifyPassword(password, user))) {
+    return setMessage(loginMessage, "That password is not correct.", "error");
+  }
+
+  if (!user.iterations) {
+    user.iterations = KDF_ITERATIONS;
+    user.hash = await hashPassword(password, user.salt, KDF_ITERATIONS);
+  }
 
   user.token = randomHex(24);
   saveUsers(users);
