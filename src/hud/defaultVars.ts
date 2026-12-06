@@ -31,5 +31,12 @@ export const defaultMenuTransforms: Record<string, IMenuTransform> = {
         width: window.innerWidth / 4,
         height: window.innerHeight / 3 * 2,
         minimized: false
+    },
+    "AI & Data": {
+        x: window.innerWidth / 4 * 3,
+        y: window.innerHeight / 3 * 2,
+        width: window.innerWidth / 4,
+        height: window.innerHeight / 3,
+        minimized: false
     }
 }

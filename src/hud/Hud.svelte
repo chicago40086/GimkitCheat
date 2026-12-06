@@ -2,8 +2,10 @@
     import Menu from "./Menu.svelte";
     import Group from "./Group.svelte";
     import ColorPicker from "./components/ColorPicker.svelte";
+    import Button from "./components/Button.svelte";
+    import AiDataPolicy from "./AiDataPolicy.svelte";
     
-    import { showHud } from '../stores';
+    import { showHud, showAiDataPolicy } from '../stores';
     import keybindManager from "../keybindManager";
     import ResetStyles from "./ResetStyles.svelte" ;
     
@@ -74,6 +76,12 @@
         <ShowImposters />
         <Farmchain />
     </Menu>
+
+    <Menu name="AI & Data">
+        <Button on:click={() => showAiDataPolicy.set(true)}>AI Data Deletion &amp; Reset</Button>
+    </Menu>
+
+    <AiDataPolicy />
 </div>
 
 <style>
