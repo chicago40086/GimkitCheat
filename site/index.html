@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Data Deletion &amp; Reset</title>
+  <meta name="description" content="Delete everything the models know about you: conversations, uploads, preferences and model memory across every connected AI system." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview">
+        <span class="brand-mark">AI</span>
+        <span class="brand-text">Data &amp; Reset</span>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" data-tab="overview" href="#overview">Overview</a>
+        <a class="tab" data-tab="policy" href="#policy">Policy</a>
+        <a class="tab" data-tab="models" href="#models">Models</a>
+        <a class="tab" data-tab="chat" href="#chat">Chat</a>
+        <a class="tab" data-tab="run" href="#run">Run code</a>
+        <a class="tab tab-cta" data-tab="account" id="account-tab" href="#account">Sign up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" data-panel="overview">
+      <p class="eyebrow">AI data controls</p>
+      <h1>Delete everything the models know about you.</h1>
+      <p class="lede">
+        One request removes your conversations, uploads, generated content, saved preferences,
+        personalization data, account links and model memory — and resets connected AI systems so
+        they treat you as new.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#policy">Read the full clause</a>
+        <a class="btn" href="#models">See covered models</a>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <h2>What gets deleted</h2>
+          <p>Conversations, uploaded files, generated content, saved preferences, personalization data, account associations, model memory and identifying links.</p>
+        </article>
+        <article class="card">
+          <h2>What happens next</h2>
+          <p>Connected models treat you as new and do not use deleted information to identify or personalize responses.</p>
+        </article>
+        <article class="card">
+          <h2>What can't be undone</h2>
+          <p>Consumed tokens, credits, charges, completed processing, legally required retention and data held independently by third-party providers.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h2>Talk to the AI</h2>
+          <p>An account is required to chat. Sign up in seconds and a fresh access token is issued right away.</p>
+        </div>
+        <a class="btn btn-primary" href="#account">Sign up</a>
+      </div>
+
+      <div class="callout">
+        <div>
+          <h2>Run code</h2>
+          <p>Try the deletion rules with a small JavaScript snippet in your browser.</p>
+        </div>
+        <a class="btn" href="#run">Open the runner</a>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="policy" hidden>
+      <p class="eyebrow">Clause</p>
+      <h1>AI Data Deletion and Reset Clause</h1>
+
+      <div class="prose">
+        <p>
+          By selecting “Delete Everything,” the user requests the permanent deletion of all accessible
+          conversations, uploaded files, generated content, saved preferences, personalization data,
+          account associations, model memory, and identifying links held by this application or shared
+          with connected AI providers, including Google AI services, GPT-based services, and other
+          supported models.
+        </p>
+        <p>
+          After completion, connected models should treat the user as new and should not use previously
+          deleted information to identify or personalize responses.
+        </p>
+        <p>
+          This action cannot reverse previously consumed tokens, credits, charges, completed processing,
+          legally required retention, or information retained independently by third-party providers.
+          Deletion applies only where technically and legally supported.
+        </p>
+        <p>
+          This deletion and reset applies to all artificial-intelligence systems and model families used
+          by or connected to this service, including every family listed on the
+          <a href="#models">Models</a> tab, and any past, present, future, renamed, upgraded, replacement,
+          proprietary, open-weight, third-party or internally developed AI model that processes the
+          user's information.
+        </p>
+        <p class="muted">
+          Major public model catalogs include these families, but model names and availability change
+          regularly.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="models" hidden>
+      <p class="eyebrow">Coverage</p>
+      <h1>Models covered</h1>
+      <p class="lede">
+        Deletion and reset apply to every artificial-intelligence system and model family used by or
+        connected to this service, grouped by category below.
+      </p>
+      <p class="muted rank-note">Ranked by power: Strong 1 is the most capable tier, higher numbers are lighter models.</p>
+      <div id="model-groups" class="model-groups"></div>
+    </section>
+
+    <section class="panel" data-panel="run" hidden>
+      <p class="eyebrow">Playground</p>
+      <h1>Run code</h1>
+      <p class="lede">Paste JavaScript and run it in your browser. Nothing is sent anywhere.</p>
+      <div class="runner">
+        <div class="runner-pane">
+          <label for="code">Code</label>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off">const models = ["GPT", "Gemini", "Claude", "Llama"];
+console.log("Covered models:", models.join(", "));
+return models.length;</textarea>
+          <div class="runner-actions">
+            <button id="run-code" class="btn btn-primary" type="button">Run</button>
+            <button id="clear-output" class="btn" type="button">Clear output</button>
+          </div>
+        </div>
+        <div class="runner-pane">
+          <label for="output">Output</label>
+          <pre id="output" class="output">Ready.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="chat" hidden>
+      <p class="eyebrow">Chat</p>
+      <h1>Talk to the AI</h1>
+      <p class="lede">
+        Ask about deletion, resets or the model list. Pick a model by its power rank.
+      </p>
+
+      <div class="card chat-lock" id="chat-lock" hidden>
+        <h2>An account is required</h2>
+        <p>Sign up or log in to talk to the AI. Usernames can be up to 200 characters, passwords up to 50.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#account">Sign up</a>
+          <a class="btn" href="#account">Log in</a>
+        </div>
+      </div>
+
+      <div class="chat" id="chat-app" hidden>
+        <div class="chat-bar">
+          <span class="chat-user">Signed in as <strong id="chat-user"></strong></span>
+          <label class="chat-model-label" for="chat-model">Model</label>
+          <select id="chat-model"></select>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-input" type="text" maxlength="500" placeholder="Ask about deletion or a model…" autocomplete="off" required />
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+        <p class="chat-note">
+          These replies are written into this page from the site's own content. No AI provider is connected, so it is
+          not a live model yet — connecting one needs an API key from a provider such as Google, OpenAI or Anthropic.
+        </p>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="account" hidden>
+      <p class="eyebrow">Account</p>
+      <h1 id="account-heading">Sign up to continue</h1>
+      <p class="lede">
+        New accounts get a fresh session token. Usernames can be up to 200 characters, passwords up to 50.
+        Passwords are stored only as salted PBKDF2 hashes, and you stay signed in until you log out.
+      </p>
+
+      <div class="auth-grid" id="auth-forms">
+        <form class="card auth-card" id="signup-form" novalidate>
+          <h2>Sign up</h2>
+          <label for="signup-name">Username</label>
+          <input id="signup-name" name="name" type="text" maxlength="200" autocomplete="username" placeholder="Your username" required />
+          <label for="signup-password">Password</label>
+          <input id="signup-password" name="password" type="password" maxlength="50" autocomplete="new-password" placeholder="Up to 50 characters" required />
+          <button class="btn btn-primary" type="submit">Create account</button>
+          <p class="form-message" id="signup-message" role="status"></p>
+        </form>
+
+        <form class="card auth-card" id="login-form" novalidate>
+          <h2>Log in</h2>
+          <label for="login-name">Username</label>
+          <input id="login-name" name="name" type="text" maxlength="200" autocomplete="username" placeholder="Your username" required />
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" maxlength="50" autocomplete="current-password" placeholder="Your password" required />
+          <button class="btn btn-primary" type="submit">Log in</button>
+          <p class="form-message" id="login-message" role="status"></p>
+        </form>
+      </div>
+
+      <div class="card auth-session" id="session-card" hidden>
+        <h2>Signed in</h2>
+        <p>You are signed in as <strong id="session-name"></strong>.</p>
+        <p class="token-label">Session token</p>
+        <code class="token" id="session-token"></code>
+        <p class="token-hint">This token keeps you signed in. It is not AI credit or usage.</p>
+        <div class="actions">
+          <button class="btn" id="copy-token" type="button">Copy token</button>
+          <button class="btn" id="sign-out" type="button">Sign out</button>
+        </div>
+        <p class="form-message" id="session-message" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Deletion applies only where technically and legally supported. Model names and availability change regularly.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
