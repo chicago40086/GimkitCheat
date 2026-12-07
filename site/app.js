@@ -324,7 +324,7 @@ signupForm.addEventListener("submit", async (event) => {
 
   signupForm.reset();
   setMessage(signupMessage, "", null);
-  setMessage(sessionMessage, "Account created — a fresh access token was issued.", "ok");
+  setMessage(sessionMessage, "Account created — a fresh session token was issued.", "ok");
   renderSession();
 });
 
@@ -354,7 +354,7 @@ loginForm.addEventListener("submit", async (event) => {
 
   loginForm.reset();
   setMessage(loginMessage, "", null);
-  setMessage(sessionMessage, "Logged in — a fresh access token was issued.", "ok");
+  setMessage(sessionMessage, "Logged in — a fresh session token was issued.", "ok");
   renderSession();
 });
 
@@ -397,6 +397,7 @@ for (const provider of rankedProviders) {
 
 function syncAccountViews(session, signedIn) {
   accountTab.textContent = signedIn ? session.name : "Sign up";
+  document.querySelector("#account-heading").textContent = signedIn ? "Your account" : "Sign up to continue";
   chatLock.hidden = signedIn;
   chatApp.hidden = !signedIn;
   showTab(currentTab());
@@ -439,7 +440,7 @@ function replyFor(question) {
     return "The Models tab ranks providers by power: Strong 1 is the most capable tier and higher numbers are lighter models. GPT, Gemini and Claude sit in Strong 1.";
   }
   if (/(account|login|log in|sign ?up|token|password)/.test(q)) {
-    return "An account needs a username (up to 200 characters) and a password (up to 50). Signing up or logging in issues a fresh access token, which you can copy from the Account tab.";
+    return "An account needs a username (up to 200 characters) and a password (up to 50). Signing up or logging in issues a fresh session token, which you can copy from the Account tab. That token only keeps you signed in — it is not AI usage or credit.";
   }
   return "I answer from this site only. Ask what “Delete Everything” removes, which models are covered, or how accounts and tokens work.";
 }

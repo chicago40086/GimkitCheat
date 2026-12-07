@@ -657,6 +657,12 @@ main {
   color: var(--muted);
 }
 
+.token-hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .token {
   display: block;
   margin-top: 6px;

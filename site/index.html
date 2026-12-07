@@ -167,16 +167,17 @@ return models.length;</textarea>
           <button class="btn btn-primary" type="submit">Send</button>
         </form>
         <p class="chat-note">
-          Replies are generated in your browser from this site's own content — no model provider is connected yet.
+          These replies are written into this page from the site's own content. No AI provider is connected, so it is
+          not a live model yet — connecting one needs an API key from a provider such as Google, OpenAI or Anthropic.
         </p>
       </div>
     </section>
 
     <section class="panel" data-panel="account" hidden>
       <p class="eyebrow">Account</p>
-      <h1>Sign up to continue</h1>
+      <h1 id="account-heading">Sign up to continue</h1>
       <p class="lede">
-        New accounts get a fresh access token. Usernames can be up to 200 characters, passwords up to 50.
+        New accounts get a fresh session token. Usernames can be up to 200 characters, passwords up to 50.
         Passwords are stored only as salted PBKDF2 hashes, and you stay signed in until you log out.
       </p>
 
@@ -205,8 +206,9 @@ return models.length;</textarea>
       <div class="card auth-session" id="session-card" hidden>
         <h2>Signed in</h2>
         <p>You are signed in as <strong id="session-name"></strong>.</p>
-        <p class="token-label">Access token</p>
+        <p class="token-label">Session token</p>
         <code class="token" id="session-token"></code>
+        <p class="token-hint">This token keeps you signed in. It is not AI credit or usage.</p>
         <div class="actions">
           <button class="btn" id="copy-token" type="button">Copy token</button>
           <button class="btn" id="sign-out" type="button">Sign out</button>
